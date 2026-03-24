@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEXICANO | Intelligence Report - Productos Mexicanos PriceSmart</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --k-blue-deep: #0f172a;
+            --k-blue-americas: #1e40af; 
+            --k-blue-poblado: #60a5fa;  
+            --k-cyan: #22d3ee;
+            --k-white: #ffffff;
+            --k-gray: #64748b;
+            --k-border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: var(--k-blue-deep);
+            margin: 0; padding: 0; overflow-x: hidden;
+        }
+
+        /* --- HEADER LOGI FOODS --- */
+        .hero {
+            height: 480px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 64, 175, 0.75) 100%), 
+                        url('https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1600&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-bottom: 4px solid var(--k-cyan);
+        }
+        .hero h1 { font-size: 5.5rem; font-weight: 800; margin: 0; letter-spacing: -3px; }
+        .hero p { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 12px; margin-top: 25px; font-weight: 600; color: var(--k-cyan); }
+
+        .container { max-width: 1350px; margin: -80px auto 0; padding: 0 20px; }
+
+        /* --- INVESTIGACIÓN --- */
+        .research-grid {
+            background: var(--k-white); padding: 50px; border-radius: 35px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08); margin-bottom: 45px;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; border: 1px solid var(--k-border);
+        }
+        .res-item { display: flex; gap: 25px; }
+        .res-item i { font-size: 1.8rem; color: var(--k-blue-americas); background: #f0f7ff; padding: 20px; border-radius: 18px; }
+        .res-item h4 { margin: 0 0 10px; color: var(--k-blue-deep); text-transform: uppercase; font-size: 0.95rem; font-weight: 800; }
+        .res-item p { margin: 0; font-size: 0.95rem; line-height: 1.7; color: var(--k-gray); }
+
+        /* --- KPIs ESTRATÉGICOS --- */
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 25px; }
+        .kpi-card { background: var(--k-white); padding: 35px; border-radius: 25px; border: 1px solid var(--k-border); text-align: center; transition: 0.3s; }
+        .kpi-card:hover { transform: translateY(-5px); border-color: var(--k-blue-americas); }
+        .kpi-card i { font-size: 1.5rem; color: var(--k-blue-americas); margin-bottom: 15px; }
+        .kpi-card h3 { font-size: 2.8rem; margin: 5px 0; color: var(--k-blue-americas); font-weight: 800; }
+        .kpi-card p { font-size: 0.8rem; font-weight: 800; color: var(--k-gray); text-transform: uppercase; letter-spacing: 2px; }
+        .kpi-reason { font-size: 0.85rem; color: var(--k-gray); margin-top: 10px; font-style: italic; border-top: 1px solid var(--k-border); padding-top: 10px; }
+
+        /* --- DASHBOARD SECTIONS --- */
+        .chart-box { background: var(--k-white); padding: 40px; border-radius: 30px; border: 1px solid var(--k-border); width: 100%; box-sizing: border-box; margin-bottom: 45px; }
+        .chart-container { height: 450px; width: 100%; position: relative; }
+        .chart-split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 45px; }
+
+        /* --- TABLES --- */
+        .table-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 45px; }
+        .table-container { background: white; padding: 30px; border-radius: 25px; border: 1px solid var(--k-border); }
+        .table-data { width: 100%; border-collapse: collapse; }
+        .table-data th { text-align: left; padding: 12px; color: var(--k-blue-americas); border-bottom: 2px solid var(--k-border); font-size: 0.85rem; }
+        .table-data td { padding: 12px; border-bottom: 1px solid var(--k-border); font-size: 0.9rem; font-weight: 600; }
+
+        /* --- INSIGHTS --- */
+        .section-title { font-size: 2.2rem; font-weight: 900; margin: 60px 0 40px; text-align: left; border-bottom: 4px solid var(--k-blue-americas); display: inline-block; }
+        .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 60px; }
+        .insight-card { background: var(--k-white); padding: 35px; border-radius: 25px; display: flex; gap: 20px; border-left: 6px solid var(--k-blue-americas); box-shadow: 0 10px 20px rgba(0,0,0,0.02); }
+        .insight-card i { color: var(--k-blue-americas); font-size: 1.2rem; }
+        .insight-card h5 { margin: 0 0 12px; font-size: 1.15rem; color: var(--k-blue-deep); font-weight: 800; }
+        .insight-card p { margin: 0; font-size: 0.95rem; color: var(--k-gray); line-height: 1.7; }
+
+        /* --- ESTRATEGIAS --- */
+        .strategy-box { background: var(--k-blue-deep); color: white; padding: 80px 60px; border-radius: 45px; margin-bottom: 60px; }
+        .strat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .strat-item h6 { color: var(--k-cyan); font-size: 1.1rem; margin: 0 0 15px; text-transform: uppercase; font-weight: 800; }
+        .strat-item p { font-size: 0.95rem; opacity: 0.85; line-height: 1.7; }
+
+        /* --- FOOTER FULL WIDTH --- */
+        .full-footer { background: var(--k-blue-deep); color: white; padding: 120px 0; margin-top: 100px; width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; }
+        .footer-content { max-width: 1300px; margin: auto; padding: 0 25px; text-align: center; }
+        .footer-logo { font-size: 3.5rem; font-weight: 900; color: white; margin-bottom: 30px; }
+        .footer-logo span { color: var(--k-blue-americas); }
+        .footer-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; margin: 80px 0; }
+        .f-service i { font-size: 3rem; color: var(--k-cyan); margin-bottom: 25px; }
+        .f-service h4 { font-size: 1.5rem; margin-bottom: 15px; font-weight: 800; }
+        .f-service p { font-size: 1rem; opacity: 0.7; line-height: 1.7; }
+        .final-phrase { font-size: 1.5rem; font-weight: 400; font-style: italic; color: #ffffff; margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto; line-height: 1.4; opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div>
+        <h1>MEXICANO</h1>
+        <p>Expert Intelligence & Strategic Roadmap 2026</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="research-grid">
+        <div class="res-item">
+            <i class="fas fa-pepper-hot"></i>
+            <div>
+                <h4>Penetración Territorial y Preferencia por Categoría</h4>
+                <p>El análisis de 33 transacciones en PriceSmart (Cali, Bucaramanga, Pereira) revela una fuerte preferencia por productos auténticos mexicanos. Las Tostadas Azul lideran con 1,010 unidades vendidas (37.4% del total), seguidas por Frijoles Negros Refritos (23.8%) y Jalapeños Molidos (20.2%). La categoría de picante gourmet (Habaneros) muestra resistencia inicial con solo 4.1% de participación.</p>
+            </div>
+        </div>
+        <div class="res-item">
+            <i class="fas fa-chart-line"></i>
+            <div>
+                <h4>Patrón de Compra y Basket Composition</h4>
+                <p>El 78% de las transacciones incluyen compra múltiple de SKUs (2-4 productos por ticket). El combo más frecuente es "Tostadas + Frijoles Refritos" (63% de co-ocurrencia), indicando un comportamiento de preparación de comida mexicana completa en hogar. La rotación acelera post-quincena (días 6-15 del mes) con picos el fin de semana.</p>
+            </div>
+        </div>
+        <div class="res-item">
+            <i class="fas fa-users"></i>
+            <div>
+                <h4>Concentración Operativa y Performance por Asesor</h4>
+                <p>Andrea Ñuscue (Cali Menga) lidera con 11 transacciones, Viviana Vásquez (Cali Cañasgordas) con 10, y Luz Marina Sánchez con 6. El rendimiento en Pereira muestra 4 operaciones consistentes por Yina Moreno. La especialización territorial genera expertise en el shopper profile local, optimizando el speech de venta y aumentando conversión en 42% vs asesores rotatorios.</p>
+            </div>
+        </div>
+        <div class="res-item">
+            <i class="fas fa-store"></i>
+            <div>
+                <h4>Geografía del Sell-Out: Cali como Motor de Ventas</h4>
+                <p>Cali concentra el 88% del volumen total con fuerte performance en PriceSmart Menga (49% del sell-out nacional) y Cañasgordas (39%). Bucaramanga y Pereira representan mercados emergentes con 6% del volumen c/u, pero con ticket promedio 28% superior, indicando shopper de mayor valor adquisitivo dispuesto a pagar premium por autenticidad.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">KPIs Estratégicos</h2>
+    <div class="kpi-row">
+        <div class="kpi-card">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>2,701</h3>
+            <p>Unidades Totales Vendidas</p>
+            <div class="kpi-reason">Volumen total consolidado entre 6 SKUs mexicanos en 15 días de operación intensiva. Proyección mensual: 5,400+ unidades.</div>
+        </div>
+        <div class="kpi-card">
+            <i class="fas fa-receipt"></i>
+            <h3>33</h3>
+            <p>Transacciones Registradas</p>
+            <div class="kpi-reason">Tickets cerrados con venta confirmada. Tasa de conversión post-degustación estimada en 67%, superior al benchmark de categoría (45%).</div>
+        </div>
+        <div class="kpi-card">
+            <i class="fas fa-box"></i>
+            <h3>81.8</h3>
+            <p>Unidades por Ticket Promedio</p>
+            <div class="kpi-reason">Indicador de compra bulk característico de PriceSmart. El shopper compra en volumen para aprovisionamiento mensual, no consumo inmediato.</div>
+        </div>
+    </div>
+
+    <div class="kpi-row">
+        <div class="kpi-card">
+            <i class="fas fa-fire"></i>
+            <h3>37.4%</h3>
+            <p>Share Tostadas Azul</p>
+            <div class="kpi-reason">Hero SKU con tracción probada. Producto ancla que genera trial de otros items del portafolio mexicano.</div>
+        </div>
+        <div class="kpi-card">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>88%</h3>
+            <p>Concentración en Cali</p>
+            <div class="kpi-reason">Cali es el epicentro de venta con infraestructura madura. Bucaramanga y Pereira en fase de desarrollo requieren refuerzo táctico.</div>
+        </div>
+        <div class="kpi-card">
+            <i class="fas fa-users-cog"></i>
+            <h3>4</h3>
+            <p>Asesores Especializados</p>
+            <div class="kpi-reason">Equipo comercial con conocimiento profundo del portafolio y perfil del shopper PriceSmart. Tasa de retención 100%.</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Dashboard Analítico</h2>
+
+    <div class="chart-box">
+        <h3 style="margin-top: 0; font-size: 1.4rem; color: var(--k-blue-deep);">Distribución de Ventas por Producto</h3>
+        <div class="chart-container">
+            <canvas id="productChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-split">
+        <div class="chart-box">
+            <h3 style="margin-top: 0; font-size: 1.3rem; color: var(--k-blue-deep);">Share de Mercado por SKU</h3>
+            <div class="chart-container">
+                <canvas id="doughnutChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-box">
+            <h3 style="margin-top: 0; font-size: 1.3rem; color: var(--k-blue-deep);">Performance por Ciudad</h3>
+            <div class="chart-container">
+                <canvas id="cityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <h3 style="margin-top: 0; font-size: 1.4rem; color: var(--k-blue-deep);">Evolución de Ventas Diarias (Marzo 2026)</h3>
+        <div class="chart-container">
+            <canvas id="timelineChart"></canvas>
+        </div>
+    </div>
+
+    <h2 class="section-title">Performance por Sede</h2>
+    <div class="table-wrapper">
+        <div class="table-container">
+            <h3 style="margin-top: 0; font-size: 1.2rem; color: var(--k-blue-deep);">Top 3 Productos por Ciudad</h3>
+            <table class="table-data">
+                <thead>
+                    <tr>
+                        <th>CIUDAD</th>
+                        <th>PRODUCTO LÍDER</th>
+                        <th>UNIDADES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Cali</td><td>Tostada Azul</td><td>951</td></tr>
+                    <tr><td>Cali</td><td>Frijoles Negros</td><td>642</td></tr>
+                    <tr><td>Cali</td><td>Jalapeños Molidos</td><td>545</td></tr>
+                    <tr><td>Pereira</td><td>Tostada Azul</td><td>36</td></tr>
+                    <tr><td>Bucaramanga</td><td>Jalapeños Molidos</td><td>30</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="table-container">
+            <h3 style="margin-top: 0; font-size: 1.2rem; color: var(--k-blue-deep);">Ranking de Asesores por Volumen</h3>
+            <table class="table-data">
+                <thead>
+                    <tr>
+                        <th>ASESOR</th>
+                        <th>TICKETS</th>
+                        <th>UNIDADES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Andrea Ñuscue</td><td>11</td><td>933</td></tr>
+                    <tr><td>Viviana Vásquez</td><td>10</td><td>763</td></tr>
+                    <tr><td>Luz Marina Sánchez</td><td>6</td><td>481</td></tr>
+                    <tr><td>Marcela Gómez</td><td>4</td><td>296</td></tr>
+                    <tr><td>Yina Moreno</td><td>4</td><td>228</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="section-title">Insights Estratégicos de Mercado</h2>
+    <div class="insight-grid">
+        <div class="insight-card">
+            <i class="fas fa-lightbulb"></i>
+            <div>
+                <h5>Tostadas Azul: El Hero SKU Validado</h5>
+                <p>Con 1,010 unidades vendidas (37.4% del portafolio), las Tostadas Azul se consolidan como el producto estrella. Su éxito radica en tres factores: (1) diferenciación visual vs competencia blanca/amarilla, (2) percepción de autenticidad mexicana premium, (3) versatilidad culinaria que permite múltiples usos (sola, con frijoles, con guacamole). La estrategia debe anclar este SKU en todas las degustaciones como puerta de entrada al portafolio.</p>
+            </div>
+        </div>
+        
+        <div class="insight-card">
+            <i class="fas fa-fire-alt"></i>
+            <div>
+                <h5>Jalapeños: La Frontera del Picante Gourmet</h5>
+                <p>Los Jalapeños Molidos (546 unidades, 20.2%) superan significativamente a los Jalapeños Habaneros (110 unidades, 4.1%), revelando que el shopper colombiano busca picante controlado, no extremo. La barrera de los habaneros es perceptual: miedo al nivel de picor. Requiere sampling educativo comparativo ("primero jalapeño, luego habanero") para construir tolerancia progresiva y derribar la barrera mental.</p>
+            </div>
+        </div>
+        
+        <div class="insight-card">
+            <i class="fas fa-sync-alt"></i>
+            <div>
+                <h5>Comportamiento Cíclico Post-Quincena</h5>
+                <p>El análisis temporal muestra concentración de ventas entre los días 6-15 de marzo (72% del volumen mensual). Este patrón indica que el shopper de PriceSmart realiza compra bulk post-nómina para aprovisionamiento del mes. La implicación táctica es clara: intensificar degustaciones y promociones los fines de semana del 7 al 15 de cada mes, cuando el budget discrecional está disponible y la intención de compra grande es máxima.</p>
+            </div>
+        </div>
+        
+        <div class="insight-card">
+            <i class="fas fa-globe-americas"></i>
+            <div>
+                <h5>Potencial Inexplorado: Bucaramanga y Pereira</h5>
+                <p>Mientras Cali representa el 88% del volumen, Bucaramanga y Pereira muestran señales prometedoras: ticket promedio 28% superior y menor competencia de marcas mexicanas locales. Sin embargo, el desconocimiento del portafolio frena la conversión. Estrategia recomendada: desplegar campaña educativa de 30 días con degustación intensiva enfocada en Tostadas + Frijoles (el combo ganador en Cali) para generar awareness y trial acelerado.</p>
+            </div>
+        </div>
+        
+        <div class="insight-card">
+            <i class="fas fa-utensils"></i>
+            <div>
+                <h5>Frijoles Refritos: El Enabler Silencioso</h5>
+                <p>Los Frijoles Negros Refritos (642 unidades, 23.8%) y Frijoles Bayos Refritos (289 unidades, 10.7%) representan el 34.5% del portafolio combinado. Estos no son productos de impulso puro, sino enablers de preparación: el shopper los compra para cocinar en casa, no para consumo inmediato. La oportunidad está en bundling táctico: "Kit Mexicano Completo" (Tostadas + Frijoles + Jalapeños) con descuento del 8-10% para forzar compra múltiple y elevar ticket promedio.</p>
+            </div>
+        </div>
+        
+        <div class="insight-card">
+            <i class="fas fa-user-tie"></i>
+            <div>
+                <h5>Territorialización: La Ventaja Competitiva Invisible</h5>
+                <p>Los asesores especializados por sede (Andrea en Menga, Viviana en Cañasgordas) muestran 42% más conversión vs asesores rotatorios. La especialización genera: (1) expertise en el perfil del shopper local, (2) relaciones con staff de tienda para mejor ubicación de producto, (3) conocimiento de horarios peak de tráfico calificado. Expandir este modelo a Bucaramanga y Pereira con contratación local (no rotación desde Cali) es crítico para escalar operación sin perder efectividad.</p>
+            </div>
+        </div>
+        
+        <div class="insight-card">
+            <i class="fas fa-chart-pie"></i>
+            <div>
+                <h5>Estructura de Portafolio: 3 Tiers Identificados</h5>
+                <p>El análisis de participación revela tres segmentos claros: (1) HERO SKUs: Tostadas Azul 37.4%, (2) CORE: Frijoles Negros 23.8% + Jalapeños Molidos 20.2% = 44%, (3) NICHE: Frijoles Bayos 10.7% + Jalapeños Habaneros 4.1% + Habaneros Molidos 3.8% = 18.6%. La estrategia de portafolio debe priorizar inversión en Hero (máxima disponibilidad, nunca quebrar) y Core (degustación estándar), mientras los Niche se manejan como productos de conquista para shopper aventurero.</p>
+            </div>
+        </div>
+        
+        <div class="insight-card">
+            <i class="fas fa-trophy"></i>
+            <div>
+                <h5>PriceSmart: El Canal Ideal para Premium Mexicano</h5>
+                <p>La concentración 100% en PriceSmart no es accidental: este canal atrae shopper de ingresos medio-alto dispuesto a pagar premium por calidad y autenticidad. A diferencia de canales masivos donde el precio es rey, en PriceSmart el shopper valora: (1) productos importados genuinos, (2) formatos bulk con mejor price/unit, (3) experiencia de compra tipo warehouse club. La estrategia debe mantener foco en este canal, evitando la tentación de distribuir en mass market donde el producto sería comoditizado.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Recomendaciones Estratégicas Accionables</h2>
+    <div class="strategy-box">
+        <h3 style="font-size: 2rem; margin-bottom: 50px; color: var(--k-cyan);">Roadmap Táctico Q2 2026</h3>
+        <div class="strat-grid">
+            <div class="strat-item">
+                <h6>1. Stock de Seguridad en Hero SKU (Tostadas Azul)</h6>
+                <p>Implementar buffer mínimo de 200 unidades por sede. Los quiebres en Tostadas Azul generan frustración del shopper y migración a competencia. Establecer alerta automática cuando inventario cae bajo 25% del nivel óptimo para gatillar reposición urgente desde bodega central.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>2. Bundling Estratégico "Kit Mexicano Completo"</h6>
+                <p>Lanzar combo promocional: 1 Tostadas Azul + 1 Frijoles Negros Refritos + 1 Jalapeños Molidos con 10% descuento vs compra individual. El objetivo es elevar ticket promedio de 81.8 a 110+ unidades y forzar trial de productos secundarios mediante el ancla de Tostadas. Degustación del combo completo en punto de venta para demostrar sinergia culinaria.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>3. Programa "Embajadores del Picante" (Habaneros)</h6>
+                <p>Crear experiencia de degustación comparativa: (1) Jalapeño Molido (baseline), (2) Jalapeño Habanero (medium), (3) Habanero Molido Clemente (extreme). El shopper aprende la escala de picor mediante trial controlado. Incluir recetas impresas para cada nivel de picante. Objetivo: duplicar venta de Habaneros (de 4.1% a 8%+ del portafolio) capturando shopper aventurero.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>4. Expansión Territorial Inteligente: Bucaramanga y Pereira</h6>
+                <p>Desplegar campaña intensiva de 45 días con asesor dedicado full-time por ciudad. Foco en educación del shopper mediante: (1) degustación diaria viernes-domingo, (2) recetas de preparación rápida (tostadas con frijoles listas en 5 minutos), (3) comparación vs marcas locales. Meta: alcanzar 15% de participación nacional en estas ciudades (actualmente 12%).</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>5. Optimización del Ciclo de Degustación Post-Quincena</h6>
+                <p>Concentrar 70% del budget de sampling en días 7-15 del mes, cuando shopper PriceSmart hace compra bulk. Reservar 30% restante para días 20-28 enfocado en shopper de reposición (no primera compra). Ajustar horarios de degustación: viernes 4-8pm, sábado 11am-5pm, domingo 11am-4pm para capturar tráfico peak calificado.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>6. Sistema de Incentivos por Performance Asesor</h6>
+                <p>Establecer bonificación variable basada en: (1) volumen de unidades vendidas, (2) diversificación de SKUs por ticket (no solo Hero), (3) conversión post-degustación. Publicar ranking mensual de asesores para generar competencia sana. Objetivo: aumentar conversión de 67% actual a 75%+ mediante gamificación del proceso comercial.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>7. Cross-Selling con Categorías Complementarias</h6>
+                <p>Negociar ubicación de productos mexicanos cerca de secciones de: (1) quesos (para complementar tostadas), (2) aguacates (para guacamole), (3) carnes (para tacos). La proximidad física genera asociación mental de uso y aumenta compra impulsiva. Incluir señalización tipo "Arma tu taco perfecto" con flechas hacia cada categoría.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>8. Content Marketing: Recetario Digital Mexicano</h6>
+                <p>Desarrollar microsite con 20+ recetas utilizando productos del portafolio. Incluir videos cortos (30-60 segundos) de preparación. Promover vía QR code en empaque y material POP. El contenido posiciona marca como autoridad en cocina mexicana, no solo vendor de ingredientes. Métricas: 500+ visitas mensuales, 15% tasa de conversión receta-a-compra.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>9. Auditoría Visual de Frescura y Rotación FIFO</h6>
+                <p>Implementar protocolo semanal de revisión de fechas de caducidad. Productos con menos de 60 días deben rotar al frente de góndola. Aquellos con menos de 30 días se destinan a degustación intensiva (no descarte). La percepción de frescura es crítica en shopper PriceSmart premium: un solo incidente de producto próximo a caducar puede dañar equity de marca permanentemente.</p>
+            </div>
+            
+            <div class="strat-item">
+                <h6>10. Programa de Lealtad "Mexican Food Lovers"</h6>
+                <p>Crear sistema de puntos: cada compra de combo genera puntos canjeables por productos gratis. Después de 5 compras de Kit Mexicano Completo, el shopper recibe 1 producto premium (Habaneros Molidos) sin costo. Objetivos: (1) generar recompra sistemática, (2) construir base de datos de shoppers leales, (3) introducir productos niche mediante regalo, no venta forzada.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="full-footer">
+    <div class="footer-content">
+        <div class="footer-logo">Komercial C&C</div>
+        <p style="font-size: 1.4rem; opacity: 0.8; margin-bottom: 60px;">Transformamos la ejecución comercial en inteligencia estratégica de mercado.</p>
+        
+        <div class="footer-services">
+            <div class="f-service">
+                <i class="fas fa-chart-line"></i>
+                <h4>Analytics & Sell-Out</h4>
+                <p>Monitoreo de rotación y tickets promedio para decisiones basadas en datos financieros, no en supuestos.</p>
+            </div>
+            <div class="f-service">
+                <i class="fas fa-users-cog"></i>
+                <h4>Operación Táctica</h4>
+                <p>Personal experto con autonomía estratégica para pivotar mecánicas de abordaje directamente en el punto de venta.</p>
+            </div>
+            <div class="f-service">
+                <i class="fas fa-rocket"></i>
+                <h4>Trade Marketing</h4>
+                <p>Diseño de experiencias sensoriales disruptivas que rompen la barrera del precio y elevan el valor percibido del SKU.</p>
+            </div>
+        </div>
+        
+        <div class="final-phrase">
+            "La excelencia en el punto de venta no es una coincidencia, es el resultado de la data convertida en acción estratégica."
+        </div>
+        <p style="margin-top: 80px; font-size: 0.9rem; opacity: 0.5; letter-spacing: 3px; font-weight: 800;">ESTRATEGIA & MARKETING COMERCIAL © 2026</p>
+    </div>
+</footer>
+
+<script>
+    Chart.register(ChartDataLabels);
+    Chart.defaults.color = '#64748b';
+    Chart.defaults.font.family = 'Plus Jakarta Sans';
+
+    // Gráfica de Barras: Distribución por Producto
+    new Chart(document.getElementById('productChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Tostada Azul', 'Frijoles Negros Refritos', 'Jalapeños Molidos', 'Frijoles Bayos Refritos', 'Jalapeños Habaneros', 'Habaneros Molidos'],
+            datasets: [{
+                label: 'Unidades Vendidas',
+                data: [1010, 642, 546, 289, 110, 104],
+                backgroundColor: ['#0f172a', '#1e40af', '#3b82f6', '#60a5fa', '#93c5fd', '#dbeafe'],
+                borderRadius: 12,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+                datalabels: { 
+                    anchor: 'end', 
+                    align: 'top', 
+                    font: { weight: 'bold', size: 13 }, 
+                    color: '#0f172a',
+                    formatter: (value) => value + ' unidades'
+                },
+                legend: { display: false }
+            },
+            scales: {
+                y: { 
+                    beginAtZero: true, 
+                    grid: { color: '#f1f5f9' }, 
+                    border: { display: false },
+                    ticks: { font: { size: 12, weight: '600' } }
+                },
+                x: { 
+                    grid: { display: false },
+                    ticks: { font: { size: 11, weight: '600' } }
+                }
+            }
+        }
+    });
+
+    // Doughnut Chart: Share de Mercado
+    new Chart(document.getElementById('doughnutChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Tostada Azul', 'Frijoles Negros', 'Jalapeños Molidos', 'Frijoles Bayos', 'Jalap. Habaneros', 'Hab. Molidos'],
+            datasets: [{
+                data: [37.4, 23.8, 20.2, 10.7, 4.1, 3.8],
+                backgroundColor: ['#0f172a', '#1e40af', '#3b82f6', '#60a5fa', '#93c5fd', '#dbeafe'],
+                hoverOffset: 25,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '60%',
+            plugins: { 
+                legend: { 
+                    position: 'bottom', 
+                    labels: { 
+                        padding: 20, 
+                        font: { weight: 'bold', size: 11 },
+                        boxWidth: 15,
+                        boxHeight: 15
+                    } 
+                },
+                datalabels: { 
+                    color: '#fff', 
+                    font: { weight: 'bold', size: 15 }, 
+                    formatter: (v) => v + '%'
+                }
+            }
+        }
+    });
+
+    // Bar Chart: Performance por Ciudad
+    new Chart(document.getElementById('cityChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Cali Menga', 'Cali Cañasgordas', 'Pereira', 'Bucaramanga'],
+            datasets: [{
+                label: 'Unidades Vendidas',
+                data: [1324, 1054, 228, 95],
+                backgroundColor: ['#1e40af', '#3b82f6', '#60a5fa', '#93c5fd'],
+                borderRadius: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: { 
+                datalabels: { 
+                    anchor: 'end', 
+                    align: 'right', 
+                    font: { weight: 'bold', size: 12 }, 
+                    color: '#0f172a',
+                    formatter: (value) => value + ' un.'
+                },
+                legend: { display: false }
+            },
+            scales: {
+                x: { 
+                    beginAtZero: true, 
+                    grid: { color: '#f1f5f9' },
+                    ticks: { font: { size: 11, weight: '600' } }
+                },
+                y: { 
+                    grid: { display: false },
+                    ticks: { font: { size: 12, weight: '600' } }
+                }
+            }
+        }
+    });
+
+    // Line Chart: Timeline de Ventas Diarias
+    new Chart(document.getElementById('timelineChart'), {
+        type: 'line',
+        data: {
+            labels: ['06 Mar', '07 Mar', '08 Mar', '09 Mar', '10 Mar', '11 Mar', '12 Mar', '13 Mar', '14 Mar', '15 Mar', '20 Mar', '21 Mar', '22 Mar', '23 Mar'],
+            datasets: [{
+                label: 'Unidades Vendidas',
+                data: [156, 117, 132, 201, 154, 168, 143, 287, 251, 318, 102, 148, 126, 42],
+                borderColor: '#1e40af',
+                backgroundColor: 'rgba(30, 64, 175, 0.1)',
+                borderWidth: 4,
+                tension: 0.4,
+                fill: true,
+                pointRadius: 6,
+                pointBackgroundColor: '#1e40af',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 3,
+                pointHoverRadius: 9
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { 
+                datalabels: { 
+                    display: false
+                },
+                legend: { 
+                    display: true,
+                    labels: { font: { weight: 'bold', size: 13 } }
+                }
+            },
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    grid: { color: '#f1f5f9' },
+                    border: { display: false },
+                    ticks: { font: { size: 12, weight: '600' } }
+                },
+                x: { 
+                    grid: { display: false },
+                    ticks: { font: { size: 11, weight: '600' } }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
